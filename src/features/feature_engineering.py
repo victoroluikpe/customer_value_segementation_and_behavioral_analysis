@@ -78,7 +78,7 @@ def FeatureEngineering(cleaned_customer_transaction):
         logging.error(f"error occured during feature engineering..{e}")
         raise MyException(e, sys)
 
-customer_transaction_data = DataIngestion()
-customer_transaction_data = DataValidation(customer_transaction_data)
-cleaned_customer_transaction_data = DataCleaning(customer_transaction_data)
-customer_transaction_data_profile = FeatureEngineering(cleaned_customer_transaction_data)    
+#customer_transaction_data = DataIngestion()
+#customer_transaction_data = DataValidation(customer_transaction_data)
+#cleaned_customer_transaction_data = DataCleaning(customer_transaction_data)
+#customer_transaction_data_profile = FeatureEngineering(cleaned_customer_transaction_data)    
