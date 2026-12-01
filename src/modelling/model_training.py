@@ -100,10 +100,10 @@ class Modelling:
         return self.km_final, self.chosen_k, self.final_silhouette
 
 
-customer_transaction_data = DataIngestion()
-customer_transaction_data = DataValidation(customer_transaction_data)
-cleaned_customer_transaction_data = DataCleaning(customer_transaction_data)
-customer_transaction_data_profile = FeatureEngineering(cleaned_customer_transaction_data)
-Modelling_data, X_scaled, _ = preprocess_rfm(customer_transaction_data_profile)
-Modelling = Modelling(modelling_data=Modelling_data, X_scaled = X_scaled)
-Modelling.run() 
+#customer_transaction_data = DataIngestion()
+#customer_transaction_data = DataValidation(customer_transaction_data)
+#cleaned_customer_transaction_data = DataCleaning(customer_transaction_data)
+#customer_transaction_data_profile = FeatureEngineering(cleaned_customer_transaction_data)
+#Modelling_data, X_scaled, _ = preprocess_rfm(customer_transaction_data_profile)
+#Modelling = Modelling(modelling_data=Modelling_data, X_scaled = X_scaled)
+#Modelling.run() 
