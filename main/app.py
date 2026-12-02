@@ -117,7 +117,7 @@ def load_application_data():
         logging.info("Transaction data prepared successfully")
 
         TRANSACTION_PREDICTION_DATA = TRANSACTION_DATA.merge(
-            PREDICTION_DATA[["customerID", "Cluster", "Segment"]],
+            PREDICTION_DATA[["CustomerID", "Cluster", "Segment"]],
             on="CustomerID",
             how="left",
         )

@@ -20,12 +20,12 @@ class MyException(Exception):
     """
     custom exception class that provide detailed error messages.
     """
-    def __init__(self, error_message: str, error_detail: sys):
+    def __init__(self, *args, **kwargs):
 
         # calling the base class constructor
-        super().__init__(error_message)
+        super().__init__(*args)
 
-        self.error_message = error_message_detail(error_message, error_detail)
+        self.error_message = args[0]if args else"An error occured"
 
     def __init__(self):
         """

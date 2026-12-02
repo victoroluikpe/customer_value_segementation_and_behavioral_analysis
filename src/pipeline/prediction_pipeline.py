@@ -38,10 +38,10 @@ class Inference:
             logging.info(f"error occured while runing prediction {e}")
             raise MyException(e, sys)
 
-def inference_pipeline(model,scaler, featuring_engineered_data):
+def inference_pipeline(model,scaler, feature_engineered_data):
     try:
         inference = Inference(model=model, scaler=scaler)
-        predictions = inference.predict(featuring_engineered_data)
+        predictions = inference.predict(feature_engineered_data)
         logging.info("inference pipeline completed successfully")
 
         return predictions
