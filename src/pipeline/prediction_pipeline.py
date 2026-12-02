@@ -50,13 +50,13 @@ def inference_pipeline(model,scaler, featuring_engineered_data):
         raise MyException(e, sys)
 
 
-customer_transaction_data = DataIngestion()
-customer_transaction_data = DataValidation(customer_transaction_data)
-cleaned_customer_transaction_data = DataCleaning(customer_transaction_data)
-customer_transaction_data_profile = FeatureEngineering(cleaned_customer_transaction_data)
-model = load_registered_model()
-scaler = StandardScaler()
-predictions = inference_pipeline(model=model, scaler=scaler, featuring_engineered_data=customer_transaction_data_profile)
-print(predictions)
+#customer_transaction_data = DataIngestion()
+#customer_transaction_data = DataValidation(customer_transaction_data)
+#cleaned_customer_transaction_data = DataCleaning(customer_transaction_data)
+#customer_transaction_data_profile = FeatureEngineering(cleaned_customer_transaction_data)
+#model = load_registered_model()
+#scaler = StandardScaler()
+#predictions = inference_pipeline(model=model, scaler=scaler, featuring_engineered_data=customer_transaction_data_profile)
+#print(predictions)
 
     
