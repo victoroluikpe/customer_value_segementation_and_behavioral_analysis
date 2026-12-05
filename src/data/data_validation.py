@@ -32,25 +32,25 @@ def DataValidation(customer_transaction_data):
         logging.info(f"total missing values in dataset: {customer_transaction_data.isna().sum().sum()}")
         missing
         duplicate_row = customer_transaction_data.duplicated().sum()
-        duplicate_txids = customer_transaction_data["TransactionID"].duplicated().sum()
-        duplicate_custids = customer_transaction_data["CustomerID"].duplicated().sum()
+        duplicate_txids = customer_transaction_data['TransactionID'].duplicated().sum()
+        duplicate_custids = customer_transaction_data['CustomerID'].duplicated().sum()
 
         logging.info(f"Fully dulpicated rows: {duplicate_row}")
         logging.info(f"Duplicated TransactionIDs: {duplicate_txids}")
         logging.info(f"Duplicated CustomerIDs (expected - one customer, many txn): {duplicate_custids:,}")
-        customer_transaction_data["TransactionDate"] = pd.to_datetime(customer_transaction_data["TransactionDate"])
-        customer_transaction_data["CustomerDOB"] = pd.to_datetime(customer_transaction_data["CustomerDOB"])
+        customer_transaction_data['TransactionDate'] = pd.to_datetime(customer_transaction_data['TransactionDate'])
+        customer_transaction_data['CustomerDOB'] = pd.to_datetime(customer_transaction_data['CustomerDOB'])
 
-        earliest = customer_transaction_data["TransactionDate"].min()
-        logging.info("Earliest TransactionDate: {earliest}")
-        #logging.info(f"Earliest TransactionDate: {customer_transaction_data["TransactionDate"].min()}")
-        logging.info(f"Latest TransactionDate: {customer_transaction_data["TransactionDate"].max()}")
-        logging.info(f"Date span (days): {(customer_transaction_data["TransactionDate"].max() - customer_transaction_data["TransactionDate"].min()).days}")
+        
+        
+        logging.info(f"Earliest TransactionDate: {customer_transaction_data['TransactionDate'].min()}")
+        logging.info(f"Latest TransactionDate: {customer_transaction_data['TransactionDate'].max()}")
+        logging.info(f"Date span (days): {(customer_transaction_data['TransactionDate'].max() - customer_transaction_data['TransactionDate'].min()).days}")
 
-        logging.info(f"\nEarliest CustomerDOB: {customer_transaction_data["CustomerDOB"].min()}")
-        logging.info(f"Latest CustomerDOB: {customer_transaction_data["CustomerDOB"].max()}")
+        logging.info(f"\nEarliest CustomerDOB: {customer_transaction_data['CustomerDOB'].min()}")
+        logging.info(f"Latest CustomerDOB: {customer_transaction_data['CustomerDOB'].max()}")
 
-        logging.info(f"\nTransactionTime sample: {customer_transaction_data["TransactionTime"].head(3).tolist()}")
+        logging.info(f"\nTransactionTime sample: {customer_transaction_data['TransactionTime'].head(3).tolist()}")
 
         return customer_transaction_data
     except Exception as e:
