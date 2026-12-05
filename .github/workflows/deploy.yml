@@ -46,4 +46,4 @@ jobs:
           export IMAGE_TAG=${{ github.sha }}
 
           ./run.sh
-          EOF
+        EOF
