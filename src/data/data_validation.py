@@ -41,7 +41,9 @@ def DataValidation(customer_transaction_data):
         customer_transaction_data["TransactionDate"] = pd.to_datetime(customer_transaction_data["TransactionDate"])
         customer_transaction_data["CustomerDOB"] = pd.to_datetime(customer_transaction_data["CustomerDOB"])
 
-        logging.info(f"Earliest TransactionDate: {customer_transaction_data["TransactionDate"].min()}")
+        earliest = customer_transaction_data["TransactionDate"].min()
+        logging.info("Earliest TransactionDate: {earliest}")
+        #logging.info(f"Earliest TransactionDate: {customer_transaction_data["TransactionDate"].min()}")
         logging.info(f"Latest TransactionDate: {customer_transaction_data["TransactionDate"].max()}")
         logging.info(f"Date span (days): {(customer_transaction_data["TransactionDate"].max() - customer_transaction_data["TransactionDate"].min()).days}")
 
