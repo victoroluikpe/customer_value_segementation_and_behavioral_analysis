@@ -5,11 +5,11 @@ __pycache__/
 
 # C extensions
 *.so
-customer_data/
 logs/
-
+.env
 # env
 customer_env/
+vault_chain_access_key.pem
 
 # Distribution / packaging
 .Python

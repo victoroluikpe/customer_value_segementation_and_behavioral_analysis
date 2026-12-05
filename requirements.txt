@@ -8,4 +8,4 @@ matplotlib
 seaborn
 uvicorn
 fastapi
-#python-dotenv
+python-dotenv
