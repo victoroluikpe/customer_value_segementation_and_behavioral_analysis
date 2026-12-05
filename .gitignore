@@ -2,6 +2,7 @@
 __pycache__/
 *.py[codz]
 *$py.class
+customer_data/artifacts/* .csv
 
 # C extensions
 *.so
