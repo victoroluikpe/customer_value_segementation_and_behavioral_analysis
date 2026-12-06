@@ -35,7 +35,7 @@ def DataCleaning(customer_transaction_data):
         customer_transaction_data.loc[mask, "TransactionCurrency"] = "GBP"
         logging.info(f"Rule 3 filled: {mask.sum():,}")
 
-        logging.info(f"\nRemaining TransactionCurrency nulls: {customer_transaction_data["TransactionCurrency"].isna().sum()}")
+        logging.info(f"\nRemaining TransactionCurrency nulls: {customer_transaction_data['TransactionCurrency'].isna().sum()}")
         mask = customer_transaction_data["AssetType"].isna()
         customer_transaction_data.loc[mask, "AssetType"] = customer_transaction_data.loc[mask, "TransactionCurrency"].map(currency_to_asset)
 
