@@ -40,7 +40,7 @@ def DataCleaning(customer_transaction_data):
         customer_transaction_data.loc[mask, "AssetType"] = customer_transaction_data.loc[mask, "TransactionCurrency"].map(currency_to_asset)
 
         logging.info(f"AssetType filled from currency: {mask.sum():,}")
-        logging.info(f"remaining AssetType nulls: {customer_transaction_data["AssetType"].isna().sum()}")
+        logging.info(f"remaining AssetType nulls: {customer_transaction_data['AssetType'].isna().sum()}")
 
         # safety net  anything still null (shouldnt be) --Traditional
         customer_transaction_data["AssetType"] = customer_transaction_data["AssetType"].fillna("Traditional")
@@ -50,7 +50,7 @@ def DataCleaning(customer_transaction_data):
 
         customer_transaction_data["CustLocation"] = customer_transaction_data["CustLocation"].fillna(mode_per_customer).fillna("unknown")
 
-        logging.info(f"Remaining CustLocation nulls: {customer_transaction_data["CustLocation"].isna().sum()}")
+        logging.info(f"Remaining CustLocation nulls: {customer_transaction_data['CustLocation'].isna().sum()}")
 
         return customer_transaction_data
 
