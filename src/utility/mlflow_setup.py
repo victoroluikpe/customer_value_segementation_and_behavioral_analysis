@@ -25,5 +25,5 @@ def setup_mlflow():
     repo_owner = 'victoroluikpe', 
     repo_name='customer_value_segementation_and_behavioral_analysis'
 
-    mlflow.set_tracking_uri(f"{dagshub_url}/{repo_owner}/{repo_name}")
+    mlflow.set_tracking_uri(f"{dagshub_url}/{repo_owner}/{repo_name}.mlflow")
     mlflow.set_experiment("vault_chain_customer_segmentation_project")
