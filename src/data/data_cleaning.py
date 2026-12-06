@@ -17,38 +17,38 @@ logging = configure_logger()
 
 def DataCleaning(customer_transaction_data):
     try:
-        mask = customer_transaction_data["TransactionCurrency"].isna() & customer_transaction_data["AssetType"].isin(asset_to_currency)
-        customer_transaction_data.loc[mask, "TransactionCurrency"] = customer_transaction_data.loc[mask, "AssetType"].map(asset_to_currency)
+        mask = customer_transaction_data['TransactionCurrency'].isna() & customer_transaction_data['AssetType'].isin(asset_to_currency)
+        customer_transaction_data.loc[mask, "TransactionCurrency"] = customer_transaction_data.loc[mask, 'AssetType'].map(asset_to_currency)
         logging.info(f"Rule 1 filled: {mask.sum():,}")
 
 
 
         # Rule 2 - wallet - only movements default to GBP
-        mask = customer_transaction_data["TransactionCurrency"].isna() & (customer_transaction_data["WalletActivity"] == 1)
-        customer_transaction_data.loc[mask, "TransactionCurrency"] = "GBP"
+        mask = customer_transaction_data['TransactionCurrency'].isna() & (customer_transaction_data['WalletActivity'] == 1)
+        customer_transaction_data.loc[mask, 'TransactionCurrency'] = "GBP"
         logging.info(f"Rule 2 filled: {mask.sum():,}")
 
 
 
         # Rule 3 - Everything else-> GBP (home currency)
-        mask = customer_transaction_data["TransactionCurrency"].isna()
-        customer_transaction_data.loc[mask, "TransactionCurrency"] = "GBP"
+        mask = customer_transaction_data['TransactionCurrency'].isna()
+        customer_transaction_data.loc[mask, 'TransactionCurrency'] = "GBP"
         logging.info(f"Rule 3 filled: {mask.sum():,}")
 
         logging.info(f"\nRemaining TransactionCurrency nulls: {customer_transaction_data['TransactionCurrency'].isna().sum()}")
-        mask = customer_transaction_data["AssetType"].isna()
-        customer_transaction_data.loc[mask, "AssetType"] = customer_transaction_data.loc[mask, "TransactionCurrency"].map(currency_to_asset)
+        mask = customer_transaction_data['AssetType'].isna()
+        customer_transaction_data.loc[mask, 'AssetType'] = customer_transaction_data.loc[mask, 'TransactionCurrency'].map(currency_to_asset)
 
         logging.info(f"AssetType filled from currency: {mask.sum():,}")
         logging.info(f"remaining AssetType nulls: {customer_transaction_data['AssetType'].isna().sum()}")
 
         # safety net  anything still null (shouldnt be) --Traditional
-        customer_transaction_data["AssetType"] = customer_transaction_data["AssetType"].fillna("Traditional")
-        mode_per_customer = customer_transaction_data.groupby("CustomerID")["CustLocation"].transform(
+        customer_transaction_data['AssetType'] = customer_transaction_data['AssetType'].fillna("Traditional")
+        mode_per_customer = customer_transaction_data.groupby("CustomerID")['CustLocation'].transform(
             lambda s: s.dropna().mode().iloc[0] if s.notna().any() else np.nan
         )
 
-        customer_transaction_data["CustLocation"] = customer_transaction_data["CustLocation"].fillna(mode_per_customer).fillna("unknown")
+        customer_transaction_data['CustLocation'] = customer_transaction_data['CustLocation'].fillna(mode_per_customer).fillna("unknown")
 
         logging.info(f"Remaining CustLocation nulls: {customer_transaction_data['CustLocation'].isna().sum()}")
 
