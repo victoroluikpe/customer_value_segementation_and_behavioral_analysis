@@ -33,5 +33,7 @@ def load_registered_model(model_name: str = "Vault_Chain_Flow_Segmentation_Model
 
     except Exception as e:
         logging.error(f"Error loading model from Mlflow: {e}")
-        raise MyException(e)
+        raise MyException(
+            f"Failed to load registered model from Mlflow: {str(e)}"
+        ) from e
     
