@@ -24,8 +24,8 @@ class MyException(Exception):
 
         # calling the base class constructor
         super().__init__(str(error_message))
-
         self.error_message = str(error_message)
+        self.error_detail = error_detail
 
     def __init__(self):
         """
