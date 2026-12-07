@@ -21,8 +21,8 @@ def setup_mlflow():
     os.environ["MLFLOW_TRACKING_USERNAME"] = dagshub_token
     os.environ["MLFLOW_TRACKING_PASSWORD"] = dagshub_token
 
-    dagshub_url = "https://dagshub.com"
-    repo_owner = 'victoroluikpe' 
+    dagshub_url ="https://dagshub.com"
+    repo_owner ='victoroluikpe' 
     repo_name='customer_value_segementation_and_behavioral_analysis'
 
     mlflow.set_tracking_uri(f'{dagshub_url}/{repo_owner}/{repo_name}.mlflow')
